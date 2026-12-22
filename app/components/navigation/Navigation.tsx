@@ -8,8 +8,8 @@ import { useMemo, useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 
 const languageItems = [
-  { locale: "en", code: "EN", flagSrc: "/flags/gb.svg", flagAlt: "United Kingdom" },
   { locale: "ka", code: "GE", flagSrc: "/flags/ge.svg", flagAlt: "Georgia" },
+  { locale: "en", code: "EN", flagSrc: "/flags/gb.svg", flagAlt: "United Kingdom" },
   { locale: "ru", code: "RU", flagSrc: "/flags/ru.svg", flagAlt: "Russia" },
 ] as const;
 

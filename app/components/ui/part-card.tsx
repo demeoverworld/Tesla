@@ -20,14 +20,10 @@ type PartCardProps = {
 };
 
 export function PartCard({ product }: PartCardProps) {
-	if (!product) {
-		return null;
-	}
-
 	const [loadError, setLoadError] = useState(false);
 	const [isOpen, setIsOpen] = useState(false);
-	const [mounted, setMounted] = useState(false);
-	const normalizedPhoto = String(product.photo ?? "")
+	const mounted = typeof document !== "undefined";
+	const normalizedPhoto = String(product?.photo ?? "")
 		.trim()
 		.replace(/^['"]+|['"]+$/g, "");
 	const photoSrc = normalizedPhoto
@@ -52,9 +48,9 @@ export function PartCard({ product }: PartCardProps) {
 		return () => window.removeEventListener("keydown", onKey);
 	}, [isOpen]);
 
-	useEffect(() => {
-		setMounted(true);
-	}, []);
+	if (!product) {
+		return null;
+	}
 
 	return (
 		<>

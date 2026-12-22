@@ -99,10 +99,17 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <NextIntlClientProvider>
-      <Navigation locale={locale as "en" | "ka" | "ru"} />
-      {children}
-      <Footer locale={locale as "en" | "ka" | "ru"} />
-    </NextIntlClientProvider>
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang=${JSON.stringify(locale)};`,
+        }}
+      />
+      <NextIntlClientProvider>
+        <Navigation locale={locale as "en" | "ka" | "ru"} />
+        {children}
+        <Footer locale={locale as "en" | "ka" | "ru"} />
+      </NextIntlClientProvider>
+    </>
   );
 }

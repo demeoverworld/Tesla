@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Login() {
-    redirect("/en/auth/login");
+    redirect("/ka/auth/login");
 }
