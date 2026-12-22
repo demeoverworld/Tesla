@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
  
@@ -20,6 +21,7 @@ type PartCardProps = {
 };
 
 export function PartCard({ product }: PartCardProps) {
+	const tParts = useTranslations("PartsPage");
 	const [loadError, setLoadError] = useState(false);
 	const [isOpen, setIsOpen] = useState(false);
 	const mounted = typeof document !== "undefined";
@@ -39,6 +41,7 @@ export function PartCard({ product }: PartCardProps) {
 		: "/";
 
 	const isValidPhotoSrc = photoSrc.startsWith("http") || photoSrc.startsWith("/");
+	const t = useTranslations("PartCard");
 
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
@@ -79,7 +82,9 @@ export function PartCard({ product }: PartCardProps) {
 					</div>
 					<p className="mt-2 text-left text-[12px] leading-5 text-slate-600 sm:text-center">{product.desc}</p>
 					<div className="mt-3 flex w-full items-center justify-between gap-2 text-[12px]">
-						<span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-slate-700">{product.stock ? "In stock" : "Out of stock"}</span>
+						<span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-slate-700">
+							{product.stock ? tParts("inStock") : tParts("outOfStock")}
+						</span>
 						<span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-red-700">Year: {product.year}</span>
 					</div>
 				</div>

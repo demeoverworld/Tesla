@@ -37,7 +37,9 @@
     "partsRange": "Parts Range",
     "range2016_2020": "2016-2020",
     "range2020_2026": "2020-2026",
-    "noProducts": "No products for {range}."
+    "noProducts": "No products for {range}.",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock"
   },
   "Footer": {
     "contact": "Contact",

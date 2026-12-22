@@ -4,20 +4,12 @@ import { Button } from "@/app/components/ui/button";
 import Link from "next/link";
 import { useTeslaReveal } from "./TeslaReveal";
 
-const categories = ["Wheels & Tires", "Body Parts", "Interior", "Maintenance", "Charging"] as const;
-
 type PartsHeroProps = {
   locale: "en" | "ka" | "ru";
 };
 
 export function PartsHero({ locale }: PartsHeroProps) {
   useTeslaReveal();
-
-  const categoryLinks = categories.map((cat, idx) => ({
-    label: cat,
-    href: `/${locale}/parts#parts-catalog`,
-    index: idx,
-  }));
 
   return (
     <section className="relative hidden h-[90vh] w-full overflow-hidden bg-black text-white md:block">
@@ -54,19 +46,6 @@ export function PartsHero({ locale }: PartsHeroProps) {
           </Button>
         </div>
 
-        <div className="reveal-hidden reveal-fade-right stagger-3 absolute bottom-6 hidden w-full max-w-5xl justify-between border-t border-white/10 pt-9 lg:flex">
-          {categoryLinks.map(({ label, href, index }) => (
-            <Link
-              key={label}
-              href={href}
-              className="group flex flex-col items-start gap-1 opacity-60 transition-opacity hover:opacity-100"
-            >
-              <span className="text-[10px] font-black uppercase tracking-widest text-red-500">0{index + 1}</span>
-              <span className="text-sm font-semibold tracking-wide">{label}</span>
-              <div className="h-[2px] w-0 bg-white transition-all duration-500 group-hover:w-full" />
-            </Link>
-          ))}
-        </div>
       </div>
     </section>
   );
